@@ -45,6 +45,16 @@ Use any keyboard key or mouse button, add Ctrl / Shift / Alt requirements, assig
 6. For command/file actions, enable `Command execution` in the editor.
 7. When a dangerous action runs, confirm it. Enable `Don't ask again for this bind` if you trust it.
 
+### 🏷️ Showing a Bind's Key in Text
+
+Give a bind a `Keybind ID` in the editor, for example `open_grimoire`. Any text component can then show the key the player currently has on that bind, the same way vanilla `keybind` components work:
+
+```
+/tellraw @s [{"text":"Press "},{"keybind":"anybind.open_grimoire"},{"text":" to open your Grimoire."}]
+```
+
+It works in `/tellraw`, `/title`, books, signs and quest mods that render text components, and always shows the key the player has at the moment the text is drawn (chat lines that were already printed keep the old key, same as vanilla keybinds). The ID is matched case-insensitively and must be unique. The `Copy JSON` button next to the field copies the component. A bind without an ID can still be referenced as `anybind.<uuid>` from `config/anybind.json`.
+
 ### 🔐 Safety Notes
 
 - Command execution is disabled by default.
@@ -120,6 +130,16 @@ Use `.\build-all.bat` from the project root to build every supported range into 
 5. Укажи название, клавишу/клавиши, модификаторы и действие.
 6. Для команд и открытия файлов включи `Выполнение команд` в редакторе.
 7. При запуске опасного действия подтверди его. Если доверяешь бинду, включи галочку `Больше не спрашивать для этого бинда`.
+
+### 🏷️ Клавиша бинда в тексте
+
+Задай бинду `ID для текста` в редакторе, например `open_grimoire`. После этого любой текстовый компонент сможет показать клавишу, которая сейчас стоит на этом бинде у игрока, так же как ванильные `keybind`-компоненты:
+
+```
+/tellraw @s [{"text":"Нажми "},{"keybind":"anybind.open_grimoire"},{"text":", чтобы открыть Гримуар."}]
+```
+
+Работает в `/tellraw`, `/title`, книгах, табличках и модах на квесты, которые рисуют текстовые компоненты, и всегда показывает клавишу, которая стоит у игрока в момент вывода текста (уже напечатанные строки чата сохраняют старую клавишу, как и у ванильных биндов). Регистр в ID не важен, ID должен быть уникальным. Кнопка `Копировать JSON` рядом с полем копирует готовый компонент. На бинд без ID можно сослаться как `anybind.<uuid>` из `config/anybind.json`.
 
 ### 🔐 Безопасность
 

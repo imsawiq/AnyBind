@@ -6,6 +6,7 @@ import org.sawiq.anybind.bind.Modifier;
 import org.sawiq.anybind.bind.action.Action;
 import org.sawiq.anybind.bind.action.ActionType;
 import org.sawiq.anybind.client.gui.UiColors;
+import org.sawiq.anybind.config.BindConfig;
 
 import java.util.EnumSet;
 import java.util.function.BooleanSupplier;
@@ -19,6 +20,7 @@ import net.minecraft.network.chat.Component;
 public final class BindEditorForm {
 
     private static final int NAME_MAX_LENGTH = 64;
+    private static final int FIELD_TEXT_COLOR = 0xFFE0E0E0;
 
     private final Bind bind;
     private final Font font;
@@ -27,6 +29,7 @@ public final class BindEditorForm {
     private final Runnable rebuildScreen;
 
     private EditBox nameField;
+    private EditBox keybindIdField;
     private Button keyButton;
     private ActionEditorForm actionEditor;
     private boolean isCapturingKey;
@@ -78,8 +81,13 @@ public final class BindEditorForm {
         return isCapturingKey;
     }
 
+    public boolean hasValidKeybindId() {
+        return keybindIdProblem(keybindIdField.getValue().trim()) == null;
+    }
+
     public void flush() {
         bind.setName(nameField.getValue());
+        bind.setKeybindId(keybindIdField.getValue());
         actionEditor.flush();
     }
 
@@ -91,6 +99,16 @@ public final class BindEditorForm {
             button.setTooltip(enabledTooltip());
         }).bounds(0, 0, 82, 20).tooltip(enabledTooltip()).build();
         rows.addTextInput(Component.translatable("anybind.edit.name"), nameField, formWidth, enabledButton);
+
+        keybindIdField = textField(bind.getKeybindId(), Component.translatable("anybind.placeholder.keybind_id"));
+        keybindIdField.setResponder(value -> showKeybindIdState());
+        showKeybindIdState();
+        Button copyButton = Button.builder(Component.translatable("anybind.edit.copy"), button -> {
+            client.keyboardHandler.setClipboard(keybindComponentJson());
+            button.setMessage(UiColors.success(Component.translatable("anybind.edit.copied")));
+        }).bounds(0, 0, 82, 20).tooltip(Tooltip.create(Component.translatable("anybind.tooltip.copy_keybind"))).build();
+        rows.addTextInput(Component.translatable("anybind.edit.keybind_id"), keybindIdField, formWidth, copyButton);
+        rows.addHelp(Component.translatable("anybind.help.keybind_id"), formWidth);
 
         keyButton = Button.builder(keyLabel(), button -> {
             isCapturingKey = true;
@@ -126,6 +144,31 @@ public final class BindEditorForm {
         field.setValue(value);
         field.setHint(placeholder);
         return field;
+    }
+
+    private void showKeybindIdState() {
+        Component problem = keybindIdProblem(keybindIdField.getValue().trim());
+        keybindIdField.setTextColor(problem == null ? FIELD_TEXT_COLOR : UiColors.DANGER);
+        keybindIdField.setTooltip(problem == null ? null : Tooltip.create(problem));
+    }
+
+    private Component keybindIdProblem(String keybindId) {
+        if (keybindId.isEmpty()) {
+            return null;
+        }
+        if (!Bind.KEYBIND_ID_PATTERN.matcher(keybindId).matches()) {
+            return Component.translatable("anybind.error.keybind_id_format");
+        }
+        if (BindConfig.get().isKeybindIdTaken(keybindId, bind)) {
+            return Component.translatable("anybind.error.keybind_id_taken");
+        }
+        return null;
+    }
+
+    private String keybindComponentJson() {
+        String keybindId = keybindIdField.getValue().trim();
+        String key = Bind.KEYBIND_PREFIX + (keybindId.isEmpty() ? bind.getId() : keybindId);
+        return "{\"keybind\":\"" + key + "\"}";
     }
 
     private void finishKeyCapture() {

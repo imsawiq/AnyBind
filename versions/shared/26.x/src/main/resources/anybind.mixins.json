@@ -6,6 +6,7 @@
   "client": [
     "ControlsListWidgetMixin",
     "GameOptionsScreenAccessor",
+    "KeyMappingMixin",
     "KeybindsScreenAccessor",
     "KeybindsScreenMixin"
   ],

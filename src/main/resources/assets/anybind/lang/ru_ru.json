@@ -14,6 +14,7 @@
   "anybind.tooltip.clear_key": "Очистить все клавиши бинда",
   "anybind.tooltip.enabled": "Включён — нажми, чтобы выключить",
   "anybind.tooltip.disabled": "Выключен — нажми, чтобы включить",
+  "anybind.tooltip.copy_keybind": "Копирует {\"keybind\":\"anybind.<ID>\"} для /tellraw, книг, табличек и модов на квесты.",
   "anybind.tooltip.exec": "Общий тумблер для действий, запускающих программы или команды на твоём ПК. По умолчанию выключен ради безопасности.",
 
   "anybind.edit.title": "Редактор бинда",
@@ -25,8 +26,12 @@
   "anybind.edit.press_key": "Нажми любую клавишу / кнопку мыши…",
   "anybind.edit.enabled": "Включён",
   "anybind.edit.disabled": "Выключен",
+  "anybind.edit.keybind_id": "ID для текста",
+  "anybind.edit.copy": "Копировать JSON",
+  "anybind.edit.copied": "Скопировано",
 
   "anybind.placeholder.name": "Название в списке клавиш",
+  "anybind.placeholder.keybind_id": "open_grimoire (необязательно)",
   "anybind.placeholder.url": "https://example.com",
   "anybind.placeholder.path": "C:\\\\path\\\\to\\\\app.exe",
   "anybind.placeholder.message": "/gamemode creative",
@@ -80,6 +85,9 @@
 
   "anybind.help.url": "Здесь разрешены только http:// и https:// ссылки. Для локальных файлов используй Открыть файл / приложение.",
   "anybind.help.keys": "Нажми кнопку с клавишами, чтобы добавить ещё один триггер. X очищает все триггеры.",
+  "anybind.help.keybind_id": "Текст может показывать текущую клавишу бинда: вставь {\"keybind\":\"anybind.<ID>\"} в /tellraw, книгу, табличку или квест. Без ID работает и UUID бинда.",
+  "anybind.error.keybind_id_format": "Можно только буквы, цифры, _ . и -",
+  "anybind.error.keybind_id_taken": "Этот ID уже занят другим биндом",
   "anybind.help.path": "Открывает существующий файл, папку или приложение через систему, как двойной клик. Путь можно ввести или выбрать кнопками.",
   "anybind.help.message": "Если начинается с / — выполнит игровую команду, иначе отправит обычное сообщение в чат.",
   "anybind.help.command": "Запускается на компьютере, не внутри Minecraft. Кнопка «Скрипт…» показывает подходящие форматы и сама добавляет нужные кавычки.",

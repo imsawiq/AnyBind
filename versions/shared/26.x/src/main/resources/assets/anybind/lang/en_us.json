@@ -14,6 +14,7 @@
   "anybind.tooltip.clear_key": "Clear all trigger keys",
   "anybind.tooltip.enabled": "Enabled — click to disable",
   "anybind.tooltip.disabled": "Disabled — click to enable",
+  "anybind.tooltip.copy_keybind": "Copies {\"keybind\":\"anybind.<ID>\"} for /tellraw, books, signs and quest mods.",
   "anybind.tooltip.exec": "Master switch for actions that run programs or shell commands on your PC. Off by default for safety.",
 
   "anybind.edit.title": "Edit bind",
@@ -25,8 +26,12 @@
   "anybind.edit.press_key": "Press any key / mouse button…",
   "anybind.edit.enabled": "Enabled",
   "anybind.edit.disabled": "Disabled",
+  "anybind.edit.keybind_id": "Keybind ID",
+  "anybind.edit.copy": "Copy JSON",
+  "anybind.edit.copied": "Copied",
 
   "anybind.placeholder.name": "Name shown in the key binds list",
+  "anybind.placeholder.keybind_id": "open_grimoire (optional)",
   "anybind.placeholder.url": "https://example.com",
   "anybind.placeholder.path": "C:\\\\path\\\\to\\\\app.exe",
   "anybind.placeholder.message": "/gamemode creative",
@@ -80,6 +85,9 @@
 
   "anybind.help.url": "Only http:// and https:// URLs are allowed here. Use Open file / app for local files.",
   "anybind.help.keys": "Click the key button to add another trigger. The X clears all triggers.",
+  "anybind.help.keybind_id": "Text can show this bind's current key: put {\"keybind\":\"anybind.<ID>\"} in /tellraw, a book, a sign or a quest. Without an ID the bind's UUID works too.",
+  "anybind.error.keybind_id_format": "Only letters, digits, _ . and - are allowed",
+  "anybind.error.keybind_id_taken": "Another bind already uses this ID",
   "anybind.help.path": "Opens an existing file, folder or application with the operating system default handler. Type a path or use the picker buttons.",
   "anybind.help.message": "Starts with / to run an in-game command; otherwise sends normal chat.",
   "anybind.help.command": "Runs on your computer, not inside Minecraft. “Script…” shows matching file types and adds the required quoting automatically.",

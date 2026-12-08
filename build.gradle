@@ -14,6 +14,16 @@ loom {
     accessWidenerPath = file("src/main/resources/anybind.accesswidener")
 }
 
+// runClientGameTest: starts the 1.21.8 client and checks keybind text components end to end
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "anybind-test"
+        enableGameTests = false
+        enableClientGameTests = true
+    }
+}
+
 
 repositories {
 }

@@ -13,11 +13,17 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 public class Bind {
 
+    // binds show up in text components as {"keybind":"anybind.<keybind id or uuid>"}
+    public static final String KEYBIND_PREFIX = "anybind.";
+    public static final Pattern KEYBIND_ID_PATTERN = Pattern.compile("[A-Za-z0-9_.-]+");
+
     private final String id;
     private String name;
+    private String keybindId = "";
     private final List<String> keyTranslations;
     private final EnumSet<Modifier> modifiers;
     private Action action;
@@ -63,6 +69,14 @@ public class Bind {
 
     public void setName(String name) {
         this.name = name == null ? "" : name;
+    }
+
+    public String getKeybindId() {
+        return keybindId;
+    }
+
+    public void setKeybindId(String keybindId) {
+        this.keybindId = keybindId == null ? "" : keybindId.trim();
     }
 
     public String getKeyTranslation() {
@@ -189,6 +203,9 @@ public class Bind {
         JsonObject json = new JsonObject();
         json.addProperty("id", id);
         json.addProperty("name", name);
+        if (!keybindId.isEmpty()) {
+            json.addProperty("keybindId", keybindId);
+        }
         json.addProperty("key", getKeyTranslation());
         JsonArray keys = new JsonArray();
         for (String keyTranslation : keyTranslations) {
@@ -234,6 +251,10 @@ public class Bind {
                 : new OpenUrlAction("");
         boolean enabled = !json.has("enabled") || json.get("enabled").getAsBoolean();
         boolean confirmed = json.has("confirmed") && json.get("confirmed").getAsBoolean();
-        return new Bind(id, name, keys, mods, action, enabled, confirmed);
+        Bind bind = new Bind(id, name, keys, mods, action, enabled, confirmed);
+        if (json.has("keybindId")) {
+            bind.setKeybindId(json.get("keybindId").getAsString());
+        }
+        return bind;
     }
 }

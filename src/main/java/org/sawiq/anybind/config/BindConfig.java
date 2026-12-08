@@ -48,6 +48,37 @@ public class BindConfig {
         return settings;
     }
 
+    // a keybind id wins over a uuid, so "anybind.<uuid>" keeps working after an id is set
+    public Bind findByKeybindName(String keybindName) {
+        if (!keybindName.startsWith(Bind.KEYBIND_PREFIX)) {
+            return null;
+        }
+        String key = keybindName.substring(Bind.KEYBIND_PREFIX.length());
+        for (Bind bind : binds) {
+            if (bind.getKeybindId().equalsIgnoreCase(key)) {
+                return bind;
+            }
+        }
+        for (Bind bind : binds) {
+            if (bind.getId().equals(key)) {
+                return bind;
+            }
+        }
+        return null;
+    }
+
+    public boolean isKeybindIdTaken(String keybindId, Bind except) {
+        if (keybindId.isEmpty()) {
+            return false;
+        }
+        for (Bind bind : binds) {
+            if (bind != except && bind.getKeybindId().equalsIgnoreCase(keybindId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void addBind(Bind bind) {
         binds.add(bind);
     }

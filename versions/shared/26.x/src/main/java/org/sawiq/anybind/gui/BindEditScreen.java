@@ -98,6 +98,9 @@ public class BindEditScreen extends Screen {
     }
 
     private void saveAndClose() {
+        if (!form.hasValidKeybindId()) {
+            return;
+        }
         String previousConfirmation = confirmationSignature(bind);
         form.flush();
         if (!previousConfirmation.equals(confirmationSignature(bind)) && bind.getActionType().dangerous()) {
@@ -114,6 +117,7 @@ public class BindEditScreen extends Screen {
 
     private void restoreBind(Bind source) {
         bind.setName(source.getName());
+        bind.setKeybindId(source.getKeybindId());
         bind.clearKeyTranslations();
         source.getKeyTranslations().forEach(bind::addKeyTranslation);
         bind.getModifiers().clear();
