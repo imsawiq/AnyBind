@@ -67,7 +67,7 @@ It works in `/tellraw`, `/title`, books, signs and quest mods that render text c
 
 - **Fabric Loader** - Required
 - **Fabric API** - Required
-- **Minecraft** - Builds are provided for `1.21.1-1.21.8`, `1.21.9-1.21.11`, `26.1-26.1.2`, `26.2`, and `26.3`
+- **Minecraft** - Builds are provided for `1.21.1-1.21.8`, `1.21.9-1.21.11`, `26.1-26.1.2`, `26.2`, `26.3`, and `26.4`
 
 ### 🧰 Development
 
@@ -153,7 +153,7 @@ Use `.\build-all.bat` from the project root to build every supported range into 
 
 - **Fabric Loader** - Обязательно
 - **Fabric API** - Обязательно
-- **Minecraft** - Есть сборки для `1.21.1-1.21.8`, `1.21.9-1.21.11`, `26.1-26.1.2`, `26.2` и `26.3`
+- **Minecraft** - Есть сборки для `1.21.1-1.21.8`, `1.21.9-1.21.11`, `26.1-26.1.2`, `26.2`, `26.3` и `26.4`
 
 ### 🧰 Разработка и запуск
 

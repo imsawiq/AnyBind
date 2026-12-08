@@ -89,6 +89,12 @@ $targets = @{
         Buildable = $true
         Note = "Shared implementation with the Minecraft 26.3 compatibility adapters."
     }
+    "26.4" = @{
+        Path = (Join-Path $root "versions\26.4")
+        Label = "fabric-26.4"
+        Buildable = $true
+        Note = "Shared implementation with the Minecraft 26.4 compatibility adapters."
+    }
 }
 
 if ($Version -eq "all") {
