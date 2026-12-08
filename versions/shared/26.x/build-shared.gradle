@@ -24,6 +24,23 @@ loom {
     accessWidenerPath = file("../shared/26.x/src/main/resources/anybind.accesswidener")
 }
 
+// runClientGameTest: starts the client and checks keybind text components end to end
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "anybind-test"
+        enableGameTests = false
+        enableClientGameTests = true
+    }
+}
+
+sourceSets {
+    gametest {
+        java.srcDir "../shared/26.x/src/gametest/java"
+        resources.srcDir "../shared/26.x/src/gametest/resources"
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
