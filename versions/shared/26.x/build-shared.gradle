@@ -5,10 +5,17 @@ base {
     archivesName = project.archives_base_name
 }
 
+// Files this Minecraft version replaces with its own adapter in versions/<version>/src.
+// Set as a comma-separated list of source paths in the version's gradle.properties.
+def versionOverrides = ((project.findProperty("version_source_overrides") ?: "") as String)
+        .split(",")
+        .collect { it.trim() }
+        .findAll { !it.isEmpty() }
+
 sourceSets {
     main {
         java.srcDir layout.buildDirectory.dir("generated/root-shared/java")
-        java.srcDir "../shared/26.x/src/main/java"
+        java.srcDir layout.buildDirectory.dir("generated/shared-26x/java")
         resources.srcDir "../shared/26.x/src/main/resources"
     }
 }
@@ -23,20 +30,33 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
+// Root sources that only exist for the 1.21.x builds: the 26.x source set replaces them.
+def rootOnlySources = [
+        "org/sawiq/anybind/client/ClientKeyState.java",
+        "org/sawiq/anybind/client/ClientMessages.java",
+        "org/sawiq/anybind/client/ClientScreens.java",
+        "org/sawiq/anybind/client/DrawCompat.java",
+        "org/sawiq/anybind/client/gui/AddBindEntry.java",
+        "org/sawiq/anybind/client/gui/AnyBindEntry.java",
+        "org/sawiq/anybind/gui/BindEditorList.java",
+        "org/sawiq/anybind/gui/BindEditScreen.java",
+        "org/sawiq/anybind/gui/ConfirmActionScreen.java",
+        "org/sawiq/anybind/mixin/ControlsListWidgetMixin.java",
+        "org/sawiq/anybind/mixin/KeybindsScreenMixin.java"
+]
+
 tasks.register("syncRootSharedJava", Sync) {
     from("../../src/main/java") {
-        exclude "org/sawiq/anybind/client/ClientKeyState.java"
-        exclude "org/sawiq/anybind/client/ClientMessages.java"
-        exclude "org/sawiq/anybind/client/ClientScreens.java"
-        exclude "org/sawiq/anybind/client/gui/AddBindEntry.java"
-        exclude "org/sawiq/anybind/client/gui/AnyBindEntry.java"
-        exclude "org/sawiq/anybind/gui/BindEditorList.java"
-        exclude "org/sawiq/anybind/gui/BindEditScreen.java"
-        exclude "org/sawiq/anybind/gui/ConfirmActionScreen.java"
-        exclude "org/sawiq/anybind/mixin/ControlsListWidgetMixin.java"
-        exclude "org/sawiq/anybind/mixin/KeybindsScreenMixin.java"
+        (rootOnlySources + versionOverrides).each { exclude it }
     }
     into(layout.buildDirectory.dir("generated/root-shared/java"))
+}
+
+tasks.register("syncSharedJava", Sync) {
+    from("../shared/26.x/src/main/java") {
+        versionOverrides.each { exclude it }
+    }
+    into(layout.buildDirectory.dir("generated/shared-26x/java"))
 }
 
 processResources {
@@ -55,13 +75,13 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    dependsOn tasks.named("syncRootSharedJava")
+    dependsOn tasks.named("syncRootSharedJava"), tasks.named("syncSharedJava")
     options.encoding = "UTF-8"
     options.release = 25
 }
 
 tasks.matching { it.name == "sourcesJar" }.configureEach {
-    dependsOn tasks.named("syncRootSharedJava")
+    dependsOn tasks.named("syncRootSharedJava"), tasks.named("syncSharedJava")
 }
 
 java {

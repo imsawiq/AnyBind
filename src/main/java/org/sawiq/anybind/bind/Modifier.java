@@ -19,6 +19,15 @@ public enum Modifier {
         this.translationKey = translationKey;
     }
 
+    public static boolean isModifierKey(int keyCode) {
+        for (Modifier modifier : values()) {
+            if (keyCode == modifier.leftKey || keyCode == modifier.rightKey) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public int bit() {
         return bit;
     }

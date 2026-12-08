@@ -1,6 +1,5 @@
 package org.sawiq.anybind.mixin;
 
-import org.lwjgl.glfw.GLFW;
 import org.sawiq.anybind.bind.Bind;
 import org.sawiq.anybind.bind.Modifier;
 import org.sawiq.anybind.client.ClientScreens;
@@ -46,9 +45,9 @@ public abstract class KeybindsScreenMixin extends Screen implements Rebuildable 
             return;
         }
         Bind bind = KeyCapture.current();
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             KeyCapture.cancel();
-        } else if (!isModifierKey(keyCode)) {
+        } else if (!Modifier.isModifierKey(keyCode)) {
             bind.addKeyTranslation(InputConstants.getKey(keyCode, scanCode).getName());
             applyModifiers(bind, modifiers);
             BindConfig.get().save();
@@ -91,12 +90,6 @@ public abstract class KeybindsScreenMixin extends Screen implements Rebuildable 
             }
         }
         return mods;
-    }
-
-    private boolean isModifierKey(int keyCode) {
-        return keyCode == GLFW.GLFW_KEY_LEFT_CONTROL || keyCode == GLFW.GLFW_KEY_RIGHT_CONTROL
-                || keyCode == GLFW.GLFW_KEY_LEFT_SHIFT || keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT
-                || keyCode == GLFW.GLFW_KEY_LEFT_ALT || keyCode == GLFW.GLFW_KEY_RIGHT_ALT;
     }
 
     private void refresh() {

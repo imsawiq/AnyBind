@@ -1,6 +1,6 @@
 package org.sawiq.anybind.gui.editor;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.sawiq.anybind.bind.Bind;
 import org.sawiq.anybind.bind.Modifier;
 import org.sawiq.anybind.bind.action.Action;
@@ -52,11 +52,11 @@ public final class BindEditorForm {
         if (!isCapturingKey) {
             return false;
         }
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+        if (keyCode == InputConstants.KEY_ESCAPE) {
             finishKeyCapture();
             return true;
         }
-        if (!isModifierKey(keyCode)) {
+        if (!Modifier.isModifierKey(keyCode)) {
             bind.addKeyTranslation(keyTranslation);
             applyModifiers(modifiers);
             finishKeyCapture();
@@ -141,12 +141,6 @@ public final class BindEditorForm {
                 modifiers.add(modifier);
             }
         }
-    }
-
-    private static boolean isModifierKey(int keyCode) {
-        return keyCode == GLFW.GLFW_KEY_LEFT_CONTROL || keyCode == GLFW.GLFW_KEY_RIGHT_CONTROL
-                || keyCode == GLFW.GLFW_KEY_LEFT_SHIFT || keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT
-                || keyCode == GLFW.GLFW_KEY_LEFT_ALT || keyCode == GLFW.GLFW_KEY_RIGHT_ALT;
     }
 
     private Component actionTypeLabel() {

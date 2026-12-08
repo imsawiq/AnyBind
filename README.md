@@ -57,7 +57,7 @@ Use any keyboard key or mouse button, add Ctrl / Shift / Alt requirements, assig
 
 - **Fabric Loader** - Required
 - **Fabric API** - Required
-- **Minecraft** - Builds are provided for `1.21.1-1.21.8`, `1.21.9-1.21.11`, `26.1-26.1.2`, and `26.2`
+- **Minecraft** - Builds are provided for `1.21.1-1.21.8`, `1.21.9-1.21.11`, `26.1-26.1.2`, `26.2`, and `26.3`
 
 ### 🧰 Development
 
@@ -133,7 +133,7 @@ Use `.\build-all.bat` from the project root to build every supported range into 
 
 - **Fabric Loader** - Обязательно
 - **Fabric API** - Обязательно
-- **Minecraft** - Есть сборки для `1.21.1-1.21.8`, `1.21.9-1.21.11`, `26.1-26.1.2` и `26.2`
+- **Minecraft** - Есть сборки для `1.21.1-1.21.8`, `1.21.9-1.21.11`, `26.1-26.1.2`, `26.2` и `26.3`
 
 ### 🧰 Разработка и запуск
 

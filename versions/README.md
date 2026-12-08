@@ -4,9 +4,13 @@ The root `src/main` is the full Minecraft `1.21.1-1.21.8` source set. It contain
 
 `versions/1.21.9-1.21.11/src` contains only the adapters required by the newer input and list APIs. Its Gradle build reuses shared packages from the root `src/main` and excludes the root-only adapters.
 
-Both 26.x builds consume the same implementation from `versions/shared/26.x`; their own `src` folders contain only `ClientScreens`, the one API boundary that actually differs between 26.1 and 26.2. The shared 26.x Gradle configuration also lives beside that source set.
+All 26.x builds consume the same implementation from `versions/shared/26.x`; their own `src` folders hold only the files whose API boundary actually differs. The shared 26.x Gradle configuration also lives beside that source set.
 
-Minecraft 26.1+ uses official, unobfuscated names and Java 25. Minecraft 26.2 moved screen ownership from `Minecraft` into `Minecraft.gui`; that difference is isolated in `ClientScreens` so the rest of the 26.x code stays aligned.
+Minecraft 26.1+ uses official, unobfuscated names and Java 25. Minecraft 26.2 moved screen ownership from `Minecraft` into `Minecraft.gui`; that difference is isolated in `ClientScreens`.
+
+Minecraft 26.3 replaced GLFW with SDL: key codes are SDL scancodes, mouse buttons start at `1`, `InputConstants.isKeyDown` no longer takes a window, `Type.KEYSYM` is now `Type.KEYBOARD`, and the bundled tiny-file-dialogs library is gone. Those differences live in `versions/26.3/src` (`Modifier`, `ClientKeyState`, `NativeFileDialogs`, `ClientScreens`).
+
+A 26.x build declares which shared files it replaces through `version_source_overrides` in its own `gradle.properties` (comma-separated source paths); the shared Gradle script then leaves those files out of the source set.
 
 Use:
 
@@ -15,6 +19,7 @@ Use:
 .\build-version.bat 1.21.9-1.21.11
 .\build-version.bat 26.1-26.1.2
 .\build-version.bat 26.2
+.\build-version.bat 26.3
 .\build-all.bat
 ```
 
